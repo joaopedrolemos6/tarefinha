@@ -1,0 +1,61 @@
+Alunos: João Pedro de Araújo Lemos 
+Rodrigo Cavalcante Almeida Filho
+
+Feature: Transferência Bancária 
+
+Scenario-01
+Transferência com saldo suficiente:
+
+Given Usuário possui 500R$ de saldo bancário 
+When Ele transfere 200R$ para outra conta
+Then Saldo deve ser atualizado para 300R$
+And Deve gerar um comprovante de transferência 
+
+Scenario-02
+Transferência com saldo insuficiente:
+
+Given Usuário possui 100R$ de saldo bancário
+When Ele tenta transferir 200R$ para outra conta
+Then Sistema deve recusar a transação 
+And Exibir mensagem de “Saldo insuficiente”
+
+Scenario-03
+Transferência para conta inválida:
+
+Given Usuário possui 500R$ de saldo bancário
+When Ele tenta transferir 200R$ para outra conta com credenciais inválidas
+Then Sistema deve recusar a transação
+And Exibir mensagem “Conta inexistente ou credenciais inválidas”
+
+Scenario-04
+Transferência acima do limite diário:
+
+Given Usuário já transferiu 5000R$ no mesmo dia
+When Ele tenta Transferir 1000R$
+Then Sistema deve Recusar a transação 
+And Exibir mensagem de “Limite diário de transações atingido” 
+
+Scenario-05
+Transferência para a própria conta:
+
+Given Usuário tem 100R$ de saldo bancário
+When Ele tenta transferir 50R$ para própria conta 
+Then Sistema deve recusar a transferência
+And Exibir mensagem de “Não é possível transferir para a mesma conta"
+
+Scenario-06
+Transferência agendada:
+
+Given Usuário possui 500R$ de saldo bancário 
+When Ele agenda uma transferência 200R$ para amanhã
+Then O sistema deve registrar o agendamento
+And Exibir a mensagem "Transferência agendada com sucesso"
+
+Scenario-07
+Transferência com autenticação de dois fatores:
+
+Given Usuário possui saldo suficiente na conta
+When Ele tenta Transferir 10000R$ para outra conta
+And O sistema solicita autenticação de dois fatores
+Then A transferência só deve ser concluída após a confirmação do código enviado ao usuário
+And O comprovante deve ser exibido após a validação
